@@ -1,0 +1,14 @@
+results/
+__pycache__/
+sbatch/
+*.bash
+*.sbatch
+data/camelyon17_v1.0
+*.bin
+#results/**/*.ckpt
+#results/**/*.json
+#results/**/*.pt
+#results/**/*.bin
+#results/**/*.txt
+#results/**/*.pth
+#results/**/*.md
