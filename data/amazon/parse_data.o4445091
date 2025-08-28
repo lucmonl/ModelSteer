@@ -1,0 +1,94 @@
+All_Beauty
+number of descriptions:  17285
+[745, 526, 772, 1577, 4830]
+number of records in the category:  2630
+Amazon_Fashion
+number of descriptions:  8521
+[53, 50, 96, 157, 405]
+number of records in the category:  2880
+Appliances
+number of descriptions:  62155
+[4965, 2069, 2774, 4819, 14650]
+number of records in the category:  13225
+Arts_Crafts_and_Sewing
+number of descriptions:  68265
+[358, 283, 443, 835, 2535]
+number of records in the category:  14640
+Automotive
+number of descriptions:  68383
+[233, 123, 217, 439, 1121]
+number of records in the category:  15255
+Baby_Products
+number of descriptions:  59317
+[2362, 2126, 3227, 6183, 15102]
+number of records in the category:  25885
+Beauty_and_Personal_Care
+number of descriptions:  54844
+[413, 363, 744, 1387, 3041]
+number of records in the category:  27700
+Books
+number of descriptions:  48644
+[101, 112, 314, 737, 1211]
+number of records in the category:  28205
+CDs_and_Vinyl
+number of descriptions:  68484
+[356, 435, 929, 1970, 5690]
+number of records in the category:  29985
+Cell_Phones_and_Accessories
+number of descriptions:  44821
+[252, 224, 364, 618, 1374]
+number of records in the category:  31105
+Clothing_Shoes_and_Jewelry
+number of descriptions:  52802
+[167, 188, 392, 910, 1861]
+number of records in the category:  31940
+Digital_Music
+number of descriptions:  28132
+[301, 288, 617, 1504, 5275]
+number of records in the category:  33380
+Electronics
+number of descriptions:  58049
+[474, 311, 486, 998, 2396]
+number of records in the category:  34935
+Gift_Cards
+number of descriptions:  875
+[339, 69, 70, 73, 355]
+number of records in the category:  35280
+Grocery_and_Gourmet_Food
+number of descriptions:  65096
+[758, 594, 1098, 1926, 5573]
+number of records in the category:  38250
+Handmade_Products
+number of descriptions:  85372
+[643, 422, 647, 943, 5543]
+number of records in the category:  40360
+Health_and_Household
+number of descriptions:  57888
+[466, 360, 695, 1448, 3946]
+number of records in the category:  42160
+Health_and_Personal_Care
+number of descriptions:  17680
+[1471, 781, 1016, 1991, 6119]
+number of records in the category:  46065
+Home_and_Kitchen
+number of descriptions:  55344
+[141, 146, 284, 607, 1573]
+number of records in the category:  46770
+Industrial_and_Scientific
+number of descriptions:  67935
+[779, 569, 847, 1557, 5200]
+number of records in the category:  49615
+Kindle_Store
+number of descriptions:  43870
+[125, 230, 493, 1167, 2221]
+number of records in the category:  50240
+Magazine_Subscriptions
+number of descriptions:  1548
+[441, 256, 223, 314, 818]
+number of records in the category:  51355
+Movies_and_TV
+Traceback (most recent call last):
+  File "/projects/illinois/eng/cs/arindamb/lucmon/ModelSteer/data/amazon/parse_data.py", line 64, in <module>
+    if len(meta['description']) != 0:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()

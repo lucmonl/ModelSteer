@@ -1,0 +1,139 @@
+All_Beauty
+number of descriptions:  17285
+[745, 526, 772, 1577, 4830]
+number of records in the category:  2630
+Amazon_Fashion
+number of descriptions:  8521
+[53, 50, 96, 157, 405]
+number of records in the category:  2880
+Appliances
+number of descriptions:  62155
+[4965, 2069, 2774, 4819, 14650]
+number of records in the category:  13225
+Arts_Crafts_and_Sewing
+number of descriptions:  68265
+[358, 283, 443, 835, 2535]
+number of records in the category:  14640
+Automotive
+number of descriptions:  68383
+[233, 123, 217, 439, 1121]
+number of records in the category:  15255
+Baby_Products
+number of descriptions:  59317
+[2362, 2126, 3227, 6183, 15102]
+number of records in the category:  25885
+Beauty_and_Personal_Care
+number of descriptions:  54844
+[413, 363, 744, 1387, 3041]
+number of records in the category:  27700
+Books
+number of descriptions:  48644
+[101, 112, 314, 737, 1211]
+number of records in the category:  28205
+CDs_and_Vinyl
+number of descriptions:  68484
+[356, 435, 929, 1970, 5690]
+number of records in the category:  29985
+Cell_Phones_and_Accessories
+number of descriptions:  44821
+[252, 224, 364, 618, 1374]
+number of records in the category:  31105
+Clothing_Shoes_and_Jewelry
+number of descriptions:  52802
+[167, 188, 392, 910, 1861]
+number of records in the category:  31940
+Digital_Music
+number of descriptions:  28132
+[301, 288, 617, 1504, 5275]
+number of records in the category:  33380
+Electronics
+number of descriptions:  58049
+[474, 311, 486, 998, 2396]
+number of records in the category:  34935
+Gift_Cards
+number of descriptions:  875
+[339, 69, 70, 73, 355]
+number of records in the category:  35280
+Grocery_and_Gourmet_Food
+number of descriptions:  65096
+[758, 594, 1098, 1926, 5573]
+number of records in the category:  38250
+Handmade_Products
+number of descriptions:  85372
+[643, 422, 647, 943, 5543]
+number of records in the category:  40360
+Health_and_Household
+number of descriptions:  57888
+[466, 360, 695, 1448, 3946]
+number of records in the category:  42160
+Health_and_Personal_Care
+number of descriptions:  17680
+[1471, 781, 1016, 1991, 6119]
+number of records in the category:  46065
+Home_and_Kitchen
+number of descriptions:  55344
+[141, 146, 284, 607, 1573]
+number of records in the category:  46770
+Industrial_and_Scientific
+number of descriptions:  67935
+[779, 569, 847, 1557, 5200]
+number of records in the category:  49615
+Kindle_Store
+number of descriptions:  43870
+[125, 230, 493, 1167, 2221]
+number of records in the category:  50240
+Magazine_Subscriptions
+number of descriptions:  1548
+[441, 256, 223, 314, 818]
+number of records in the category:  51355
+Movies_and_TV
+number of descriptions:  88805
+[589, 614, 971, 1629, 3239]
+number of records in the category:  54300
+Musical_Instruments
+number of descriptions:  73500
+[2668, 2442, 3801, 7589, 20416]
+number of records in the category:  66510
+Office_Products
+number of descriptions:  60407
+[618, 447, 767, 1568, 3824]
+number of records in the category:  68745
+Patio_Lawn_and_Garden
+number of descriptions:  61464
+[649, 415, 584, 1038, 2992]
+number of records in the category:  70820
+Pet_Supplies
+number of descriptions:  57123
+[1611, 1236, 2042, 3839, 10994]
+number of records in the category:  77000
+Software
+number of descriptions:  85126
+[45405, 18316, 21555, 29541, 51141]
+number of records in the category:  168580
+Sports_and_Outdoors
+number of descriptions:  64403
+[225, 221, 397, 890, 2185]
+number of records in the category:  169685
+Subscription_Boxes
+number of descriptions:  0
+[0, 0, 0, 0, 0]
+number of records in the category:  169685
+Tools_and_Home_Improvement
+number of descriptions:  60181
+[398, 251, 404, 788, 2215]
+number of records in the category:  170940
+Toys_and_Games
+number of descriptions:  66375
+[316, 260, 541, 1160, 2755]
+number of records in the category:  172240
+Video_Games
+number of descriptions:  63286
+[9857, 7865, 11493, 18966, 35281]
+number of records in the category:  211565
+Unknown
+number of descriptions:  33879
+[16, 19, 39, 95, 190]
+number of records in the category:  211645
+Saving the dataset (0/1 shards):   0%|          | 0/148148 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):   1%|          | 1000/148148 [00:00<01:17, 1902.26 examples/s]Saving the dataset (0/1 shards):  16%|█▌        | 23000/148148 [00:00<00:03, 41360.82 examples/s]Saving the dataset (0/1 shards):  30%|██▉       | 44000/148148 [00:00<00:01, 69620.14 examples/s]Saving the dataset (0/1 shards):  51%|█████     | 75000/148148 [00:00<00:00, 119393.61 examples/s]Saving the dataset (0/1 shards):  70%|███████   | 104000/148148 [00:01<00:00, 157309.20 examples/s]Saving the dataset (0/1 shards):  90%|████████▉ | 133000/148148 [00:01<00:00, 188445.17 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 148148/148148 [00:01<00:00, 188445.17 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 148148/148148 [00:01<00:00, 116611.14 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/42328 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):  28%|██▊       | 12000/42328 [00:00<00:00, 80551.13 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 42328/42328 [00:00<00:00, 80551.13 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 42328/42328 [00:00<00:00, 162275.76 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/21169 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):  57%|█████▋    | 12000/21169 [00:00<00:00, 67238.68 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 21169/21169 [00:00<00:00, 67238.68 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 21169/21169 [00:00<00:00, 82412.70 examples/s]
