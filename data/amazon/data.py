@@ -3,6 +3,7 @@ Adapted from https://github.com/microsoft/LoRA/tree/main/examples/NLU/examples/m
 """
 
 import os
+import sys
 import copy
 import logging
 from dataclasses import dataclass, field
@@ -19,6 +20,7 @@ import numpy as np
 from transformers import (
     AutoConfig,
     AutoModelForMultipleChoice,
+    DataCollatorForLanguageModeling,
     AutoModelForCausalLM,
     AutoTokenizer,
     HfArgumentParser,
@@ -32,9 +34,14 @@ from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 from transformers.trainer_utils import get_last_checkpoint, is_main_process
 from transformers.utils import check_min_version
 
-from datasets import load_dataset
+from datasets import load_dataset, load_from_disk
+from peft import get_peft_model, LoraConfig, TaskType
 # Will error if the minimal version of Transformers is not installed. Remove at your own risks.
 check_min_version("4.4.0")
+
+DATASETS_FOLDER = os.environ["DATA_HOME"]
+os.environ["WANDB_PROJECT"] = "ModelSteer"
+os.environ["WANDB_LOG_MODEL"] = "checkpoint"
 
 logger = logging.getLogger(__name__)
 
@@ -207,8 +214,9 @@ class DataCollatorForMultipleChoice:
         return batch
     
 
-def load_amazon_review(model_name, batch_size):
-    datasets = load_dataset(os.environ["DATA_HOME"]+"/amazon_review/multi_alpha_dataset")
+def load_amazon_review(model_name, batch_size, output_dir, opt_params):
+    #datasets = load_dataset(os.environ["DATA_HOME"]+"/amazon_review/multi_alpha_dataset")
+    datasets = load_from_disk(DATASETS_FOLDER+"/amazon_review/multi_alpha_dataset")
     config = AutoConfig.from_pretrained(
         model_name,
         #cache_dir=model_args.cache_dir,
@@ -234,20 +242,20 @@ def load_amazon_review(model_name, batch_size):
     input_name = "input"
     target_name = "target"
     max_seq_length = 512
+    tokenizer.pad_token = tokenizer.eos_token
     def preprocess_function(examples):
         inputs = examples[input_name]
         targets = examples[target_name]
 
         # Tokenize
         tokenized_examples = tokenizer(
-            inputs,
-            targets,
+            text = inputs,
+            text_target=targets,
             truncation=True,
             max_length=max_seq_length,
-            padding=False,# if data_args.pad_to_max_length else False,
+            padding=True,# if data_args.pad_to_max_length else False,
         )
         # Un-flatten
-        print(tokenized_examples)
         return tokenized_examples
 
     train_dataset = datasets["train"]
@@ -257,6 +265,53 @@ def load_amazon_review(model_name, batch_size):
         #num_proc=data_args.preprocessing_num_workers,
         #load_from_cache_file=not data_args.overwrite_cache,
     )
+
+    eval_dataset = datasets["validation"]
+    eval_dataset = eval_dataset.map(
+        preprocess_function,
+        batched=True,
+        #num_proc=data_args.preprocessing_num_workers,
+        #load_from_cache_file=not data_args.overwrite_cache,
+    )
+
+
+    #data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, pad_to_multiple_of=None)
+    lora_config = LoraConfig(
+        r=16,
+        lora_alpha=32,
+        target_modules=["q_proj", "v_proj"],  # These are common for LLaMA-style architectures
+        lora_dropout=0.05,
+        bias="none",
+        task_type=TaskType.CAUSAL_LM
+    )
+    model = get_peft_model(model, lora_config)
+    model.print_trainable_parameters()
+
+
+    training_args = TrainingArguments(
+        output_dir= output_dir + "/outputs",
+        num_train_epochs=opt_params["epoch"],
+        per_device_train_batch_size=batch_size,
+        gradient_accumulation_steps=8,
+        save_steps=10,
+        logging_dir=output_dir + "/logs",
+        logging_strategy="steps",
+        logging_steps=10,
+        save_total_limit=2,
+        fp16=True,
+        report_to="wandb",  # log to TensorBoard
+        run_name="multi_alpha_dataset"  # name for tracking
+    )
+
+    trainer = Trainer(
+        model=model,
+        args=training_args,
+        train_dataset = train_dataset,
+        eval_dataset = eval_dataset
+    )
+    #return model, trainer, 
+    trainer.train()
+    sys.exit()
 
 def load_swag(model_name, batch_size):
     datasets = load_dataset("swag", "regular")

@@ -57,6 +57,9 @@ def sparse_skethc(m,n,s):
 import scipy.sparse.linalg as sp
 from multiprocessing import shared_memory
 
+def train_hf_model(trainer):
+    trainer.train()
+
 def train(model, loss_name, criterion, device, train_loader, optimizer, lr_scheduler, epoch, opt_params):   
     #old_params = parameters_to_vector(model.parameters())
     model.train()
@@ -444,13 +447,14 @@ def hook(self, input, output):
 if __name__ == "__main__":
     DATASETS = ["spurious", "cifar", "cifar100", "imagenet_tiny", "mnist", "emnist", "mnist_cifar", "spurious-2d", "multi-view", "secondary_feature", 
                 "multi-view-orthogonal", "orthogonal", "scalarized", "weight_norm_teacher", "glue", "cub", "wilds", "icl", "20newsgroups", "mathqa_gsm8k", "swag",
-                "spider"]
+                "spider", "amazon_review"]
     MODELS = ["2-mlp-sim-bn", "2-mlp-sim-ln", "conv_fixed_last", "conv_with_last", "res_conv_fixed_last", "weight_norm_torch", "scalarized_conv", "weight_norm", "weight_norm_v2",
               "weight_norm_width_scale", "resnet18", "resnet_fixup", "resnet_gn", "WideResNet", "WideResNet_WN_woG", "ViT", "emnistcnn", 
               "google-bert/bert-base-cased", "google/vit-base-patch16-224-in21k", "akjindal53244/Arithmo-Mistral-7B", "mistralai/Mistral-7B-v0.1", 
               "google/vit-huge-patch14-224-in21k", "dino_vit_small", "dino_vit_base",
                 "dinov2_vit_base", "dinov2_vit_small", 
-              "dinov2_vit_giant2", "vit_small", "vit_medium", "vit_base", "lin_attn", "mlp", "gpt2", "roberta-base", "bert-base-uncased", "deepseek-ai/deepseek-coder-1.3b-instruct"]
+              "dinov2_vit_giant2", "vit_small", "vit_medium", "vit_base", "lin_attn", "mlp", "gpt2", "roberta-base", "bert-base-uncased", "deepseek-ai/deepseek-coder-1.3b-instruct",
+              "meta-llama/Llama-3.1-8B-Instruct", "meta-llama/Llama-3.2-1B-Instruct"]
     INIT_MODES = ["O(1)", "O(1/sqrt{m})"]
     LOSSES = ['MSELoss', 'CrossEntropyLoss', 'BCELoss']
     OPTIMIZERS = ['gd', 'goldstein','sam', 'sam_on', 'sgd', 'dom_sgd', 'gn_dom_sgd', 'gn_bulk_sgd', 'bulk_sgd', 'norm-sgd','adam', 'amsgrad', 'amsgradw', 'adamw', 'federated',
@@ -894,7 +898,12 @@ if __name__ == "__main__":
     elif dataset_name == "mathqa_gsm8k":
         from data.mathqa_gsm8k import load_mathqa_gsm8k
         train_loader, client_loaders, val_loader, test_loader, analysis_loader, analysis_test_loader, C, transform_to_one_hot, data_params = load_mathqa_gsm8k(batch_size, client_num=opt_params["client_num"])
-
+    elif dataset_name == "amazon_review":
+        from data.amazon.data import load_amazon_review
+        directory = get_directory(lr, dataset_name, loss_name, opt_params["opt_name"], model_name, momentum, weight_decay, batch_size, epochs, multi_run, **model_params)
+        os.makedirs(directory, exist_ok=True)
+        print(directory)
+        load_amazon_review(model_name, batch_size, directory, opt_params)
 
     opt_params["num_classes"] = C
 
